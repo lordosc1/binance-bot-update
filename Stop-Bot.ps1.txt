@@ -1,0 +1,31 @@
+cd C:\binance-bot
+& .\.venv\Scripts\Activate.ps1
+
+$procs = Get-CimInstance Win32_Process | Where-Object {
+  $_.CommandLine -match "python\.exe.*-m\s+src\.main"
+}
+
+if (-not $procs) {
+  Write-Host "No running bot found."
+  exit
+}
+
+Write-Host "Sending SIGINT..."
+foreach ($p in $procs) {
+  Stop-Process -Id $p.ProcessId -Signal SIGINT -ErrorAction SilentlyContinue
+}
+
+Start-Sleep -Seconds 3
+
+$procs = Get-CimInstance Win32_Process | Where-Object {
+  $_.CommandLine -match "python\.exe.*-m\s+src\.main"
+}
+
+if ($procs) {
+  Write-Host "Force stopping remaining processes..."
+  foreach ($p in $procs) {
+    Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue
+  }
+}
+
+Write-Host "Bot stopped cleanly."

@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Create venv",
+      "type": "shell",
+      "command": "python -m venv .venv"
+    },
+    {
+      "label": "Install deps",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python -m pip install -r requirements.txt"
+    },
+    {
+      "label": "Run bot",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python -m src.main"
+    }
+  ]
+}

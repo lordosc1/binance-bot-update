@@ -1,0 +1,14 @@
+cd C:\binance-bot
+
+& .\.venv\Scripts\Activate.ps1
+
+$procs = Get-CimInstance Win32_Process | Where-Object {
+  $_.CommandLine -match "python\.exe.*-m\s+src\.main"
+}
+if ($procs) {
+  Write-Host "Bot is already running. Stop it first."
+  exit
+}
+
+& .\.venv\Scripts\python.exe -m src.main 2>&1 |
+  Tee-Object -FilePath .\_debug\run_live.log
